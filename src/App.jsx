@@ -36,13 +36,24 @@ function App() {
     aggiorna(tasks.filter(t => t.id !== id))
   }
 
+  function modificaTask(id, nuovoTitolo) {
+    aggiorna(tasks.map(t =>
+      t.id === id ? { ...t, title: nuovoTitolo } : t
+    ))
+  }
+
   const completati = tasks.filter(t => t.completed).length
 
   return (
     <main>
       <h1>I miei task</h1>
       <TodoInput onAggiungi={aggiungiTask} />
-      <TodoList tasks={tasks} onToggle={toggleTask} onElimina={eliminaTask} />
+      <TodoList
+        tasks={tasks}
+        onToggle={toggleTask}
+        onElimina={eliminaTask}
+        onModifica={modificaTask}
+      />
       <p id="info">Totali: {tasks.length} · Completati: {completati}</p>
     </main>
   )
